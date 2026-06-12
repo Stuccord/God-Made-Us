@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prayer Campus | God Made Us Movement</title>
+  <meta name="description" content="God Made Us Prayer Campus — weekly prayer cells on university and college campuses across Ghana, raising a generation of young intercessors.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ===== Prayer Campus — Page-Specific Styles ===== */
+
+    /* Prayer Points */
+    .prayer-points-section { background: var(--purple-darkest); }
+    .pp-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .pp-card {
+      background: var(--purple-mid); border: 1px solid var(--purple-light);
+      border-radius: var(--radius-md); padding: 2rem 1.8rem;
+      transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .pp-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      transform: scaleX(0); transform-origin: left; transition: var(--transition);
+    }
+    .pp-card:hover { transform: translateY(-6px); border-color: rgba(201,151,58,.4); }
+    .pp-card:hover::after { transform: scaleX(1); }
+    .pp-number { font-family: var(--font-serif); font-size: 3rem; font-weight: 700; color: rgba(201,151,58,.15); line-height: 1; margin-bottom: .5rem; }
+    .pp-card h4 { color: var(--white); font-size: 1.1rem; margin-bottom: .7rem; }
+    .pp-card p { font-size: .9rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* Campus Map */
+    .campus-section { background: var(--purple-dark); }
+    .campus-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; }
+    .campus-card {
+      background: var(--purple-mid); border: 1px solid var(--purple-light);
+      border-radius: var(--radius-md); padding: 1.8rem; display: flex; gap: 1.2rem;
+      align-items: flex-start; transition: var(--transition);
+    }
+    .campus-card:hover { border-color: rgba(201,151,58,.35); transform: translateY(-4px); }
+    .campus-icon { width: 52px; height: 52px; border-radius: 12px; background: rgba(201,151,58,.12); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .campus-body h4 { color: var(--white); font-size: 1rem; margin-bottom: .3rem; }
+    .campus-body p { font-size: .85rem; color: var(--text-muted); line-height: 1.55; }
+    .campus-meta { display: flex; gap: 1rem; margin-top: .6rem; flex-wrap: wrap; }
+    .campus-tag { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); background: rgba(201,151,58,.1); border: 1px solid rgba(201,151,58,.25); padding: .2rem .6rem; border-radius: 20px; }
+
+    /* How to Join steps */
+    .join-section { background: linear-gradient(180deg, var(--purple-mid) 0%, var(--purple-dark) 100%); }
+    .steps-list { max-width: 700px; margin: 0 auto; }
+    .step { display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 2rem; }
+    .step:last-child { margin-bottom: 0; }
+    .step-num { width: 52px; height: 52px; border-radius: 50%; background: var(--gold); color: var(--purple-dark); font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: var(--shadow-gold); }
+    .step-body h4 { color: var(--white); font-size: 1.1rem; margin-bottom: .4rem; }
+    .step-body p { font-size: .93rem; color: var(--text-muted); line-height: 1.65; }
+    .step-connector { width: 2px; height: 32px; background: linear-gradient(180deg, var(--gold), transparent); margin: .4rem 0 .4rem 25px; }
+
+    /* Scripture banner */
+    .scripture-banner { background: linear-gradient(135deg, rgba(74,45,120,.6) 0%, rgba(13,6,24,1) 100%); border-top: 1px solid rgba(201,151,58,.15); border-bottom: 1px solid rgba(201,151,58,.15); padding: 64px 0; }
+    .scripture-inner { text-align: center; max-width: 680px; margin: 0 auto; }
+    .scripture-inner i { font-size: 2.5rem; color: var(--gold); opacity: .5; margin-bottom: 1.5rem; display: block; }
+    .scripture-inner p { font-family: var(--font-serif); font-size: clamp(1.3rem,2.5vw,1.9rem); font-style: italic; color: var(--white); line-height: 1.6; margin-bottom: 1rem; }
+    .scripture-inner cite { font-size: .85rem; color: var(--gold); text-transform: uppercase; letter-spacing: .18em; }
+
+    @media (max-width: 900px) {
+      .pp-grid { grid-template-columns: 1fr; }
+      .campus-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><span class="gold">God</span><span class="white">MadeUs</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="register.html">Register</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="register.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-ticket"></i> Join the Program</a>
+      </div>
+      <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="register.html">Register</a>
+    <a href="contact.html">Contact</a>
+    <a href="register.html" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Join the Program</a>
+  </div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=80');">
+    <div class="container">
+      <span class="page-hero-label"><i class="fa-solid fa-hands-praying"></i> Weekly Intercession</span>
+      <h1>Prayer <span style="color:var(--gold)">Campus</span></h1>
+      <p>Weekly prayer cells planted on university and college campuses — raising a generation that knows how to stand in the gap, war in the spirit, and carry the burden of God.</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <a href="#">Programs</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <span>Prayer Campus</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTRO ===== -->
+  <section style="background: var(--purple-dark);">
+    <div class="container">
+      <div class="two-col">
+        <div class="about-img-wrap reveal">
+          <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80" alt="Students in prayer circle on campus">
+          <div class="about-img-badge">12 Campuses</div>
+        </div>
+        <div class="about-text reveal delay-2">
+          <span class="overline">A Movement Within a Movement</span>
+          <h2>Prayer Isn't a Program. It's a Lifestyle.</h2>
+          <p>Prayer Campus exists because we believe every university in Ghana should have a burning prayer altar — students who kneel when others scroll, who fast when others feast, and who believe campus transformation is possible through persistent intercession.</p>
+          <p style="margin-top:1rem;">Each campus cell meets weekly for 60–90 minutes. There's no formal membership — only a willingness to show up, open your mouth, and believe God hears you. We've seen exam miracles, family breakthroughs, and entire dorms shifted by consistent prayer.</p>
+          <a href="contact.html" class="btn btn-primary" style="margin-top:2rem;"><i class="fa-solid fa-location-dot"></i> Find a Cell Near You</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCRIPTURE ===== -->
+  <div class="scripture-banner">
+    <div class="container">
+      <div class="scripture-inner reveal">
+        <i class="fa-solid fa-dove"></i>
+        <p>"If my people, who are called by my name, will humble themselves and pray and seek my face and turn from their wicked ways, then I will hear from heaven and will forgive their sin and will heal their land."</p>
+        <cite>— 2 Chronicles 7:14</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PRAYER POINTS ===== -->
+  <section class="prayer-points-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="overline">What We Pray For</span>
+        <h2 class="section-title">Our Six Prayer Pillars</h2>
+      </div>
+      <div class="pp-grid">
+        <div class="pp-card reveal delay-1">
+          <div class="pp-number">01</div>
+          <h4>Campus Transformation</h4>
+          <p>Praying for a move of God on every campus — that lecture halls become altars, and students encounter Christ in their academic journey.</p>
+        </div>
+        <div class="pp-card reveal delay-2">
+          <div class="pp-number">02</div>
+          <h4>Salvation of the Lost</h4>
+          <p>Persistent intercession for friends, roommates, and classmates who are far from God — naming them, believing for their return.</p>
+        </div>
+        <div class="pp-card reveal delay-3">
+          <div class="pp-number">03</div>
+          <h4>Family Restoration</h4>
+          <p>Standing in the gap for broken families, absent fathers, and prodigal siblings — releasing healing that goes beyond the campus gate.</p>
+        </div>
+        <div class="pp-card reveal delay-1">
+          <div class="pp-number">04</div>
+          <h4>Ghana &amp; Nations</h4>
+          <p>Contending for righteous government, peace in the nation, and revival fires across Africa that cannot be quenched.</p>
+        </div>
+        <div class="pp-card reveal delay-2">
+          <div class="pp-number">05</div>
+          <h4>Personal Destiny</h4>
+          <p>Praying for individual direction, academic excellence, divine favour, and clarity of calling over every student in the room.</p>
+        </div>
+        <div class="pp-card reveal delay-3">
+          <div class="pp-number">06</div>
+          <h4>The Church</h4>
+          <p>Interceding for unity in the body of Christ, anointed pastors, and a Church that rises to meet the challenges of this generation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAMPUS LOCATIONS ===== -->
+  <section class="campus-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="overline">Find Your Cell</span>
+        <h2 class="section-title">Active Prayer Campuses</h2>
+      </div>
+      <div class="campus-grid">
+        <div class="campus-card reveal delay-1">
+          <div class="campus-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="campus-body">
+            <h4>University of Ghana, Legon</h4>
+            <p>Commonwealth Hall Common Room. Led by Kofi Asante &amp; team.</p>
+            <div class="campus-meta">
+              <span class="campus-tag"><i class="fa-regular fa-clock"></i> Tuesdays 7 PM</span>
+              <span class="campus-tag">Active</span>
+            </div>
+          </div>
+        </div>
+        <div class="campus-card reveal delay-2">
+          <div class="campus-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="campus-body">
+            <h4>KNUST, Kumasi</h4>
+            <p>Faculty of Engineering Seminar Room B. Led by Adjoa Frimpong.</p>
+            <div class="campus-meta">
+              <span class="campus-tag"><i class="fa-regular fa-clock"></i> Thursdays 6 PM</span>
+              <span class="campus-tag">Active</span>
+            </div>
+          </div>
+        </div>
+        <div class="campus-card reveal delay-3">
+          <div class="campus-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="campus-body">
+            <h4>University of Cape Coast</h4>
+            <p>Arts Faculty Prayer Room. Led by Emmanuel Boateng.</p>
+            <div class="campus-meta">
+              <span class="campus-tag"><i class="fa-regular fa-clock"></i> Wednesdays 6:30 PM</span>
+              <span class="campus-tag">Active</span>
+            </div>
+          </div>
+        </div>
+        <div class="campus-card reveal delay-1">
+          <div class="campus-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="campus-body">
+            <h4>Ghana Institute of Management</h4>
+            <p>Student Centre Meeting Room. Led by Ama Serwaa.</p>
+            <div class="campus-meta">
+              <span class="campus-tag"><i class="fa-regular fa-clock"></i> Fridays 5:30 PM</span>
+              <span class="campus-tag">Active</span>
+            </div>
+          </div>
+        </div>
+        <div class="campus-card reveal delay-2">
+          <div class="campus-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="campus-body">
+            <h4>Ashesi University</h4>
+            <p>The Hub (Student Centre). Led by Nana Yaw &amp; team.</p>
+            <div class="campus-meta">
+              <span class="campus-tag"><i class="fa-regular fa-clock"></i> Mondays 8 PM</span>
+              <span class="campus-tag">Active</span>
+            </div>
+          </div>
+        </div>
+        <div class="campus-card reveal delay-3">
+          <div class="campus-icon"><i class="fa-solid fa-plus"></i></div>
+          <div class="campus-body">
+            <h4>Start a Cell on Your Campus</h4>
+            <p>Don't see your campus here? You could be the one to plant a prayer altar where you study. We'll train and support you.</p>
+            <div class="campus-meta">
+              <span class="campus-tag">Apply Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW TO JOIN ===== -->
+  <section class="join-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="overline">Getting Started</span>
+        <h2 class="section-title">How to Join a Prayer Cell</h2>
+      </div>
+      <div class="steps-list">
+        <div class="step reveal delay-1">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Find Your Campus Cell</h4>
+            <p>Check the list above or message us on WhatsApp to find the active cell nearest to your campus or hall of residence.</p>
+          </div>
+        </div>
+        <div class="step-connector reveal"></div>
+        <div class="step reveal delay-2">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Just Show Up</h4>
+            <p>No sign-up form. No dress code. No prerequisite holiness level. Just walk through the door with an open heart and you'll be welcomed.</p>
+          </div>
+        </div>
+        <div class="step-connector reveal"></div>
+        <div class="step reveal delay-3">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Get Connected &amp; Grow</h4>
+            <p>Join the WhatsApp prayer group, receive weekly prayer points, and gradually grow into leadership if God puts it on your heart.</p>
+          </div>
+        </div>
+        <div class="step-connector reveal"></div>
+        <div class="step reveal delay-4">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Attend a Quarterly Convergence</h4>
+            <p>All cells gather quarterly for a combined Night of Prayer — 4–6 hours of united intercession. The most powerful night of the year, every time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA STRIP ===== -->
+  <section class="cta-strip reveal-scale">
+    <div class="container">
+      <span class="overline"><i class="fa-solid fa-hands-praying"></i> The Altar is Open</span>
+      <h2>Your Campus Needs a Prayer Warrior</h2>
+      <p>It only takes one student who refuses to let their campus stay dry. Could that be you? Contact us to find a cell or start one.</p>
+      <div class="cta-strip-btns">
+        <a href="contact.html" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Find or Start a Cell</a>
+        <a href="register.html" class="btn btn-outline"><i class="fa-solid fa-ticket"></i> Register for IGNITE 2026</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><span class="gold">God</span><span class="white">MadeUs</span></div>
+          <p class="footer-tagline">A global Christian youth movement rising to discover divine identity, dwell in unity, and spark local revival across nations.</p>
+          <div class="footer-socials" style="margin-top:1.5rem;">
+            <a href="#" class="footer-social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer-social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="footer-social" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+            <li><a href="gallery.html"><i class="fa-solid fa-chevron-right"></i> Gallery</a></li>
+            <li><a href="register.html"><i class="fa-solid fa-chevron-right"></i> Register</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Programs</div>
+          <ul class="footer-links">
+            <li><a href="register.html"><i class="fa-solid fa-fire"></i> IGNITE 2026</a></li>
+            <li><a href="worship-nights.html"><i class="fa-solid fa-moon"></i> Worship Nights</a></li>
+            <li><a href="prayer-campus.html"><i class="fa-solid fa-hands-praying"></i> Prayer Campus</a></li>
+            <li><a href="small-groups.html"><i class="fa-solid fa-people-group"></i> Small Groups</a></li>
+            <li><a href="outreach-days.html"><i class="fa-solid fa-heart-pulse"></i> Outreach Days</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>info@godmadeus.org</span></div>
+          <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span>+233 55 000 1234</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Accra, Ghana &amp; Online Globally</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 God Made Us Movement. All rights reserved.</span>
+        <span>Psalm 139:14 &mdash; <em>"Fearfully and Wonderfully Made."</em></span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></a>
+  <script src="main.js"></script>
+</body>
+</html>

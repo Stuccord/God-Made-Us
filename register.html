@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | God Made Us — IGNITE 2026</title>
+  <meta name="description" content="Register for IGNITE 2026 — the God Made Us annual youth retreat. Secure your ticket and payment instructions included.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><span class="gold">God</span><span class="white">MadeUs</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="register.html">Register</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="register.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-ticket"></i> Join the Program</a>
+      </div>
+      <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="register.html">Register</a>
+    <a href="contact.html">Contact</a>
+    <a href="register.html" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Join the Program</a>
+  </div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&w=1400&q=80');">
+    <div class="container">
+      <span class="page-hero-label"><i class="fa-solid fa-ticket"></i> IGNITE 2026</span>
+      <h1>Register for IGNITE 2026</h1>
+      <p>October 16–18, 2026 &bull; Grace Cathedral Youth Arena, Accra &bull; Ages 15–35</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <span>Register</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REGISTRATION SECTION ===== -->
+  <section class="register-section">
+    <div class="container">
+      <div class="reg-grid">
+
+        <!-- LEFT: Form -->
+        <div>
+          <div id="reg-form-wrap">
+            <div class="form-card reveal">
+              <span class="overline"><i class="fa-solid fa-user-pen"></i> Step 1 of 2 — Personal Info</span>
+              <h2 style="margin-top:.4rem; font-size:clamp(1.7rem,3vw,2.3rem);">Secure Your Spot</h2>
+              <p style="color:var(--text-muted); font-size:.93rem; margin:.5rem 0 2rem; padding-bottom:1.4rem; border-bottom:1px solid var(--purple-light);">Fill in your details below. All fields are required. After submitting, complete your payment using the instructions on the right.</p>
+
+              <form id="reg-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="reg-name"><i class="fa-solid fa-user"></i> Full Name</label>
+                  <input type="text" id="reg-name" class="form-control" placeholder="e.g. Abena Mensah" autocomplete="name">
+                  <span class="form-error"></span>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="reg-email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                    <input type="email" id="reg-email" class="form-control" placeholder="you@example.com" autocomplete="email">
+                    <span class="form-error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="reg-phone"><i class="fa-solid fa-phone"></i> Phone Number</label>
+                    <input type="tel" id="reg-phone" class="form-control" placeholder="+233 55 000 0000" autocomplete="tel">
+                    <span class="form-error"></span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="reg-city"><i class="fa-solid fa-location-dot"></i> City / Location</label>
+                  <input type="text" id="reg-city" class="form-control" placeholder="e.g. Accra, Kumasi, Takoradi...">
+                  <span class="form-error"></span>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="reg-ticket"><i class="fa-solid fa-ticket"></i> Ticket Type</label>
+                    <select id="reg-ticket" class="form-control">
+                      <option value="" disabled selected>Select ticket...</option>
+                      <option value="standard">Standard Pass — GH₵ 250</option>
+                      <option value="vip">VIP Pass — GH₵ 450</option>
+                      <option value="couples">Couples Pass — GH₵ 600</option>
+                    </select>
+                    <span class="form-error"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="reg-hear"><i class="fa-solid fa-ear-listen"></i> How Did You Hear?</label>
+                    <select id="reg-hear" class="form-control">
+                      <option value="" disabled selected>Select source...</option>
+                      <option value="instagram">Instagram</option>
+                      <option value="facebook">Facebook</option>
+                      <option value="tiktok">TikTok</option>
+                      <option value="friend">A Friend / Family</option>
+                      <option value="church">Church / Pastor</option>
+                      <option value="flyer">Flyer / Poster</option>
+                      <option value="other">Other</option>
+                    </select>
+                    <span class="form-error"></span>
+                  </div>
+                </div>
+
+                <div class="form-submit">
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Registration
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Success Box (shown after submit) -->
+          <div class="success-box form-card" id="reg-success">
+            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3>You're In, <span id="success-name"></span>!</h3>
+            <p>Your registration has been received. Please complete your payment using the instructions on the right panel to confirm your spot.</p>
+            <div>
+              <p style="font-size:.82rem; color:var(--text-muted); margin-bottom:.4rem;">Your Reference Code</p>
+              <div class="ref-code" id="success-ref"></div>
+            </div>
+            <p style="font-size:.85rem; color:var(--text-muted);">Keep this reference code and include it when sending your payment receipt via WhatsApp. Check your email for a confirmation guide.</p>
+            <a href="index.html" class="btn btn-primary"><i class="fa-solid fa-house"></i> Back to Home</a>
+          </div>
+        </div>
+
+        <!-- RIGHT: Payment Panel -->
+        <div>
+          <div class="payment-panel reveal delay-2">
+            <h3><i class="fa-solid fa-wallet" style="color:var(--gold); margin-right:.5rem;"></i> Payment Instructions</h3>
+            <p>After registering, send your payment to any of the Mobile Money accounts below. Then WhatsApp your receipt to us to finalize your ticket.</p>
+
+            <!-- Ticket Prices -->
+            <div class="ticket-list">
+              <div class="ticket-item">
+                <div class="ticket-name">Standard Pass<small>Retreat access + meals + programme materials</small></div>
+                <div class="ticket-price">GH₵ 250</div>
+              </div>
+              <div class="ticket-item">
+                <div class="ticket-name">VIP Pass<small>Standard + priority seating + merch bag + 1-on-1 session</small></div>
+                <div class="ticket-price">GH₵ 450</div>
+              </div>
+              <div class="ticket-item">
+                <div class="ticket-name">Couples Pass<small>Two people — Standard access for both + couples devotional</small></div>
+                <div class="ticket-price">GH₵ 600</div>
+              </div>
+            </div>
+
+            <!-- MTN MoMo -->
+            <div class="payment-method">
+              <div class="pm-header">
+                <div class="pm-icon mtn">MTN</div>
+                <div>
+                  <div class="pm-label">MTN Mobile Money<small>Dial USSD or send directly</small></div>
+                </div>
+              </div>
+              <div class="pm-detail">
+                <strong>Name:</strong> God Made Us Ministry &nbsp;|&nbsp;
+                <strong>Number:</strong> 055 000 1234<br>
+                <strong>USSD:</strong> *170# → Send Money → Enter number &amp; amount → Use reference code as note
+              </div>
+            </div>
+
+            <!-- Vodafone Cash -->
+            <div class="payment-method">
+              <div class="pm-header">
+                <div class="pm-icon voda">V</div>
+                <div>
+                  <div class="pm-label">Vodafone Cash<small>Dial USSD or use VodaPay app</small></div>
+                </div>
+              </div>
+              <div class="pm-detail">
+                <strong>Name:</strong> God Made Us Ministry &nbsp;|&nbsp;
+                <strong>Number:</strong> 020 000 5678<br>
+                <strong>USSD:</strong> *110# → My Vodafone → VodaCash → Send Money
+              </div>
+            </div>
+
+            <!-- AirtelTigo -->
+            <div class="payment-method">
+              <div class="pm-header">
+                <div class="pm-icon airtel">AT</div>
+                <div>
+                  <div class="pm-label">AirtelTigo Money<small>Dial USSD or use the app</small></div>
+                </div>
+              </div>
+              <div class="pm-detail">
+                <strong>Name:</strong> God Made Us Ministry &nbsp;|&nbsp;
+                <strong>Number:</strong> 027 000 9999<br>
+                <strong>USSD:</strong> *500# → Send Money → Input number &amp; amount → Add reference in notes
+              </div>
+            </div>
+
+            <div class="payment-note">
+              <i class="fa-brands fa-whatsapp" style="color:#25d366; font-size:1.2rem;"></i>
+              <span>After payment, send your receipt (screenshot or transaction ID) via WhatsApp to <strong>+233 55 000 1234</strong>. Include your <strong>full name &amp; reference code</strong>. Your ticket will be confirmed within 24 hours.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ SECTION ===== -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="overline">Got Questions?</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+
+        <div class="faq-item reveal delay-1">
+          <button class="faq-question">
+            <span>Who can attend IGNITE 2026?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">IGNITE 2026 is open to young people aged 15–35. Whether you are a committed Christian, just exploring faith, or somewhere in between — you are warmly welcome. We ask that all attendees respect the Christ-centered nature of the program.</div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-2">
+          <button class="faq-question">
+            <span>What does my ticket include?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <strong>Standard Pass (GH₵ 250):</strong> Full 3-day retreat access, all meals, and programme materials.<br><br>
+              <strong>VIP Pass (GH₵ 450):</strong> Everything in Standard + priority seating, IGNITE merch bag, and a one-on-one mentoring session.<br><br>
+              <strong>Couples Pass (GH₵ 600):</strong> Standard access for two people + exclusive couples devotional session on Day 2.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-3">
+          <button class="faq-question">
+            <span>How do I confirm my registration after payment?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">After completing this registration form, send your Mobile Money payment receipt (screenshot or transaction ID) via WhatsApp to <strong>+233 55 000 1234</strong>. Include your <strong>full name and reference code</strong> in the message. You will receive a confirmation message with your official ticket within 24 hours.</div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal delay-4">
+          <button class="faq-question">
+            <span>Are accommodations provided at the venue?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Accommodation is not included in the ticket price but is available on-site at an additional cost of GH₵ 120 per night (shared dormitory). A limited number of rooms are available on a first-come, first-served basis. Contact us via WhatsApp or email to reserve your accommodation alongside your registration.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA STRIP ===== -->
+  <section class="cta-strip reveal-scale">
+    <div class="container">
+      <span class="overline"><i class="fa-solid fa-fire-flame-curved"></i> Limited Spots</span>
+      <h2>Don't Miss Your Encounter</h2>
+      <p>Spaces are filling fast. Secure your ticket today and step into three days that will mark your life forever.</p>
+      <div class="cta-strip-btns">
+        <a href="contact.html" class="btn btn-outline"><i class="fa-regular fa-envelope"></i> Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><span class="gold">God</span><span class="white">MadeUs</span></div>
+          <p class="footer-tagline">A global Christian youth movement rising to discover divine identity, dwell in unity, and spark local revival across nations.</p>
+          <div class="footer-socials" style="margin-top:1.5rem;">
+            <a href="#" class="footer-social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer-social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="footer-social" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+            <li><a href="gallery.html"><i class="fa-solid fa-chevron-right"></i> Gallery</a></li>
+            <li><a href="register.html"><i class="fa-solid fa-chevron-right"></i> Register</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Programs</div>
+          <ul class="footer-links">
+            <li><a href="register.html"><i class="fa-solid fa-fire"></i> IGNITE 2026</a></li>
+            <li><a href="worship-nights.html"><i class="fa-solid fa-moon"></i> Worship Nights</a></li>
+            <li><a href="prayer-campus.html"><i class="fa-solid fa-hands-praying"></i> Prayer Campus</a></li>
+            <li><a href="small-groups.html"><i class="fa-solid fa-people-group"></i> Small Groups</a></li>
+            <li><a href="outreach-days.html"><i class="fa-solid fa-heart-pulse"></i> Outreach Days</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>info@godmadeus.org</span></div>
+          <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span>+233 55 000 1234</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Accra, Ghana &amp; Online</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 God Made Us Movement. All rights reserved.</span>
+        <span>Psalm 139:14 &mdash; <em>"Fearfully and Wonderfully Made."</em></span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></a>
+  <script src="main.js"></script>
+</body>
+</html>

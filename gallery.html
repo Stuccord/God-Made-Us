@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | God Made Us Movement</title>
+  <meta name="description" content="Browse moments of worship, prayer, community, and outreach from the God Made Us youth movement. Fearfully and wonderfully made — captured in every frame.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ===== Gallery Page — Page-Specific Styles ===== */
+
+    /* Filter Bar */
+    .filter-section {
+      background: var(--purple-dark);
+      padding: 3rem 0 0;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      justify-content: center;
+      padding: 0 0 3rem;
+    }
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .6rem 1.5rem;
+      border-radius: 50px;
+      border: 1px solid var(--purple-light);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-btn i { font-size: .85rem; }
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--white);
+      background: rgba(201,151,58,.08);
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-color: transparent;
+      color: #0d0618;
+      box-shadow: 0 4px 14px rgba(201,151,58,.35);
+    }
+
+    /* Photo Grid */
+    .gallery-full-section {
+      background: var(--purple-dark);
+      padding-top: 0;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .photo-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,.06);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .photo-item.hidden {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+      position: absolute;
+      visibility: hidden;
+    }
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+      display: block;
+    }
+    .photo-item:hover img { transform: scale(1.07); }
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,6,24,.85) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity .35s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.2rem;
+    }
+    .photo-item:hover .photo-overlay { opacity: 1; }
+    .photo-overlay-tag {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .3rem;
+    }
+    .photo-overlay-title {
+      font-size: .97rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+    .photo-zoom-btn {
+      position: absolute;
+      top: .85rem;
+      right: .85rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(13,6,24,.6);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,.15);
+      color: var(--white);
+      font-size: .85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .3s ease, background .3s ease;
+    }
+    .photo-item:hover .photo-zoom-btn { opacity: 1; }
+    .photo-zoom-btn:hover { background: var(--gold); color: #0d0618; }
+
+    /* Span-wide items (featured) */
+    .photo-item.wide { grid-column: span 2; aspect-ratio: 2 / 1; }
+    .photo-item.tall { grid-row: span 2; aspect-ratio: 1 / 2; }
+
+    /* No Results */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-muted);
+      display: none;
+    }
+    .no-results i { font-size: 3rem; margin-bottom: 1rem; color: rgba(201,151,58,.3); }
+    .no-results h4 { font-size: 1.3rem; color: var(--white); margin-bottom: .5rem; }
+    .no-results.show { display: block; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 16, 0.97);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity .35s ease, visibility .35s ease;
+    }
+    .lightbox.show {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+    .lightbox-content {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 3rem;
+    }
+    .lightbox-img-wrap {
+      position: relative;
+      max-width: 90vw;
+      max-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      box-shadow: 0 30px 80px rgba(0,0,0,.8);
+      transition: opacity .25s ease;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 1.5rem;
+      right: 2rem;
+      background: none;
+      border: none;
+      font-size: 2.5rem;
+      color: var(--white);
+      cursor: pointer;
+      transition: color .25s ease, transform .25s ease;
+      z-index: 2001;
+      line-height: 1;
+    }
+    .lightbox-close:hover { color: var(--gold); transform: rotate(90deg); }
+    .lightbox-caption {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 2001;
+    }
+    .lightbox-caption-tag {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .3rem;
+    }
+    .lightbox-caption-title {
+      font-size: 1rem;
+      color: var(--white);
+      font-weight: 600;
+    }
+    .lightbox-counter {
+      font-size: .78rem;
+      color: var(--text-muted);
+      margin-top: .4rem;
+    }
+    .lightbox-prev,
+    .lightbox-next {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .25s ease, border-color .25s ease, transform .25s ease;
+      z-index: 2001;
+    }
+    .lightbox-prev { left: 1.5rem; }
+    .lightbox-next { right: 1.5rem; }
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      background: var(--gold);
+      border-color: transparent;
+      color: #0d0618;
+    }
+    .lightbox-prev:hover { transform: translateY(-50%) translateX(-3px); }
+    .lightbox-next:hover { transform: translateY(-50%) translateX(3px); }
+
+    /* Stats bar between sections */
+    .gallery-stats-bar {
+      background: var(--purple-darkest);
+      padding: 3rem 0;
+      border-top: 1px solid rgba(201,151,58,.12);
+      border-bottom: 1px solid rgba(201,151,58,.12);
+    }
+    .gallery-stats-inner {
+      display: flex;
+      justify-content: center;
+      gap: 5rem;
+      text-align: center;
+    }
+    .gallery-stat h3 {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      color: var(--gold);
+      margin-bottom: .2rem;
+    }
+    .gallery-stat p { font-size: .88rem; color: var(--text-muted); }
+
+    /* Responsive */
+    @media (max-width: 1024px) { .photo-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px)  { 
+      .photo-grid { grid-template-columns: repeat(2, 1fr); } 
+      .photo-item.wide { grid-column: span 2; }
+      .photo-item.tall { grid-row: auto; aspect-ratio: 1 / 1; }
+      .gallery-stats-inner { gap: 2rem; flex-wrap: wrap; }
+      .lightbox-prev { left: .5rem; }
+      .lightbox-next { right: .5rem; }
+    }
+    @media (max-width: 480px)  { 
+      .photo-grid { grid-template-columns: 1fr 1fr; gap: .5rem; }
+      .photo-item.wide { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><span class="gold">God</span><span class="white">MadeUs</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="register.html">Register</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="register.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-ticket"></i> Join the Program</a>
+      </div>
+      <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="register.html">Register</a>
+    <a href="contact.html">Contact</a>
+    <a href="register.html" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Join the Program</a>
+  </div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1489641499593-be5ee6d22225?auto=format&fit=crop&w=1400&q=80');">
+    <div class="container">
+      <span class="page-hero-label"><i class="fa-solid fa-images"></i> Visual Stories</span>
+      <h1>Life in the <span style="color:var(--gold)">Movement</span></h1>
+      <p>Every frame tells a story of encounter, community, and Kingdom purpose. Browse the real moments that define who we are and why we gather.</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <span>Gallery</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS BAR ===== -->
+  <div class="gallery-stats-bar">
+    <div class="container">
+      <div class="gallery-stats-inner reveal">
+        <div class="gallery-stat"><h3>200+</h3><p>Photos Captured</p></div>
+        <div class="gallery-stat"><h3>30+</h3><p>Events Documented</p></div>
+        <div class="gallery-stat"><h3>12</h3><p>Cities Represented</p></div>
+        <div class="gallery-stat"><h3>5K+</h3><p>Lives in the Frame</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FILTER + GALLERY ===== -->
+  <section class="gallery-full-section">
+    <div class="container">
+
+      <!-- Filter Bar -->
+      <div class="filter-section">
+        <div class="section-header text-center reveal" style="padding-top:80px;">
+          <span class="overline"><i class="fa-solid fa-sliders"></i> Browse by Category</span>
+          <h2 class="section-title">Every Moment Counts</h2>
+        </div>
+        <div class="filter-bar reveal">
+          <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-border-all"></i> All Photos</button>
+          <button class="filter-btn" data-filter="worship"><i class="fa-solid fa-music"></i> Worship</button>
+          <button class="filter-btn" data-filter="prayer"><i class="fa-solid fa-hands-praying"></i> Prayer</button>
+          <button class="filter-btn" data-filter="community"><i class="fa-solid fa-people-group"></i> Community</button>
+          <button class="filter-btn" data-filter="outreach"><i class="fa-solid fa-heart-pulse"></i> Outreach</button>
+          <button class="filter-btn" data-filter="leadership"><i class="fa-solid fa-star"></i> Leadership</button>
+        </div>
+      </div>
+
+      <!-- Photo Grid -->
+      <div class="photo-grid" id="photo-grid">
+
+        <!-- Worship -->
+        <div class="photo-item wide" data-category="worship"
+          data-title="Ignite Nights" data-tag="Worship"
+          data-src="https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&w=900&q=80" alt="Ignite Nights worship session" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Worship</div>
+            <div class="photo-overlay-title">Ignite Nights — Hands Raised in Surrender</div>
+          </div>
+        </div>
+
+        <div class="photo-item" data-category="worship"
+          data-title="Live Worship Band" data-tag="Worship"
+          data-src="https://images.unsplash.com/photo-1489641499593-be5ee6d22225?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1489641499593-be5ee6d22225?auto=format&fit=crop&w=700&q=80" alt="Live worship band" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Worship</div>
+            <div class="photo-overlay-title">Sounds of Heaven — Live Worship Night</div>
+          </div>
+        </div>
+
+        <div class="photo-item" data-category="worship"
+          data-title="Acoustic Praise" data-tag="Worship"
+          data-src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=80" alt="Acoustic praise guitar" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Worship</div>
+            <div class="photo-overlay-title">Acoustic Praise at Sunset</div>
+          </div>
+        </div>
+
+        <div class="photo-item" data-category="worship"
+          data-title="Worship & Adoration" data-tag="Worship"
+          data-src="https://images.unsplash.com/photo-1508361727343-ca787442dcd7?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1508361727343-ca787442dcd7?auto=format&fit=crop&w=700&q=80" alt="Youth worship adoration" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Worship</div>
+            <div class="photo-overlay-title">Corporate Adoration — Throne Room Hour</div>
+          </div>
+        </div>
+
+        <!-- Prayer -->
+        <div class="photo-item tall" data-category="prayer"
+          data-title="United in Prayer" data-tag="Prayer"
+          data-src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=80" alt="Youth praying together" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Prayer</div>
+            <div class="photo-overlay-title">United in Prayer — Campus Revival</div>
+          </div>
+        </div>
+
+        <div class="photo-item" data-category="prayer"
+          data-title="Intercessory Night" data-tag="Prayer"
+          data-src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=700&q=80" alt="Intercessory prayer gathering" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Prayer</div>
+            <div class="photo-overlay-title">Intercessory Night — 3 AM Watch</div>
+          </div>
+        </div>
+
+        <div class="photo-item" data-category="prayer"
+          data-title="Morning Devotion" data-tag="Prayer"
+          data-src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=700&q=80" alt="Morning devotion reading Bible" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Prayer</div>
+            <div class="photo-overlay-title">Morning Devotion — Anchored in the Word</div>
+          </div>
+        </div>
+
+        <!-- Community -->
+        <div class="photo-item" data-category="community"
+          data-title="Bonfire Fellowship" data-tag="Community"
+          data-src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=700&q=80" alt="Bonfire community night" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Community</div>
+            <div class="photo-overlay-title">Bonfire Nights — Stories & Testimonies</div>
+          </div>
+        </div>
+
+        <div class="photo-item wide" data-category="community"
+          data-title="Small Group Life" data-tag="Community"
+          data-src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=80" alt="Small group fellowship" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Community</div>
+            <div class="photo-overlay-title">Small Group Life — Real Bonds, Real Growth</div>
+          </div>
+        </div>
+
+        <div class="photo-item" data-category="community"
+          data-title="Camp Laughter" data-tag="Community"
+          data-src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=700&q=80" alt="Camp group laughter" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Community</div>
+            <div class="photo-overlay-title">Camp Laughter — Joy in the House</div>
+          </div>
+        </div>
+
+        <div class="photo-item" data-category="community"
+          data-title="Youth Camp Weekend" data-tag="Community"
+          data-src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80" alt="Youth camp weekend gathering" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Community</div>
+            <div class="photo-overlay-title">Youth Camp Weekend — Stronger Together</div>
+          </div>
+        </div>
+
+        <!-- Outreach -->
+        <div class="photo-item" data-category="outreach"
+          data-title="Kingdom Outreach" data-tag="Outreach"
+          data-src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=700&q=80" alt="Outreach ministry street" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Outreach</div>
+            <div class="photo-overlay-title">Kingdom Outreach — Hands Extended</div>
+          </div>
+        </div>
+
+        <div class="photo-item" data-category="outreach"
+          data-title="Community Service" data-tag="Outreach"
+          data-src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=700&q=80" alt="Community service and volunteering" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Outreach</div>
+            <div class="photo-overlay-title">Community Service — Love in Action</div>
+          </div>
+        </div>
+
+        <div class="photo-item wide" data-category="outreach"
+          data-title="Food Distribution Day" data-tag="Outreach"
+          data-src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=80" alt="Food distribution outreach" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Outreach</div>
+            <div class="photo-overlay-title">Food Distribution — Jesus Fed the Multitude</div>
+          </div>
+        </div>
+
+        <!-- Leadership -->
+        <div class="photo-item" data-category="leadership"
+          data-title="Team Huddle" data-tag="Leadership"
+          data-src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=700&q=80" alt="Leadership team huddle" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Leadership</div>
+            <div class="photo-overlay-title">Team Huddle — Servant Leaders Rising</div>
+          </div>
+        </div>
+
+        <div class="photo-item" data-category="leadership"
+          data-title="Mentorship Session" data-tag="Leadership"
+          data-src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=80" alt="Mentorship one-on-one session" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Leadership</div>
+            <div class="photo-overlay-title">Mentorship — Iron Sharpens Iron</div>
+          </div>
+        </div>
+
+        <div class="photo-item" data-category="leadership"
+          data-title="Speaking the Word" data-tag="Leadership"
+          data-src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1400&q=80">
+          <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=700&q=80" alt="Youth speaker on stage" loading="lazy">
+          <div class="photo-zoom-btn"><i class="fa-solid fa-expand"></i></div>
+          <div class="photo-overlay">
+            <div class="photo-overlay-tag">Leadership</div>
+            <div class="photo-overlay-title">Speaking the Word — Your Voice Matters</div>
+          </div>
+        </div>
+
+        <!-- No Results message -->
+        <div class="no-results" id="no-results">
+          <i class="fa-solid fa-images"></i>
+          <h4>No Photos Found</h4>
+          <p>No photos match the selected category yet. Check back soon!</p>
+        </div>
+
+      </div><!-- end photo-grid -->
+
+    </div>
+  </section>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+    <button class="lightbox-close" id="lb-close" aria-label="Close lightbox">&times;</button>
+    <button class="lightbox-prev" id="lb-prev" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="lightbox-next" id="lb-next" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+    <div class="lightbox-content">
+      <div class="lightbox-img-wrap">
+        <img id="lb-img" src="" alt="">
+      </div>
+    </div>
+    <div class="lightbox-caption">
+      <div class="lightbox-caption-tag" id="lb-tag"></div>
+      <div class="lightbox-caption-title" id="lb-title"></div>
+      <div class="lightbox-counter" id="lb-counter"></div>
+    </div>
+  </div>
+
+  <!-- ===== CTA STRIP ===== -->
+  <section class="cta-strip reveal-scale">
+    <div class="container">
+      <span class="overline"><i class="fa-solid fa-camera"></i> Be in the Frame</span>
+      <h2>Your Story Belongs in This Gallery</h2>
+      <p>Join IGNITE 2026 and become part of the movement. Your encounter, your worship, your life — captured and celebrated.</p>
+      <div class="cta-strip-btns">
+        <a href="register.html" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Register for IGNITE 2026</a>
+        <a href="about.html" class="btn btn-outline"><i class="fa-solid fa-circle-info"></i> Learn Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><span class="gold">God</span><span class="white">MadeUs</span></div>
+          <p class="footer-tagline">A global Christian youth movement rising to discover divine identity, dwell in unity, and spark local revival across nations.</p>
+          <div class="footer-socials" style="margin-top:1.5rem;">
+            <a href="#" class="footer-social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer-social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="footer-social" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+            <li><a href="gallery.html"><i class="fa-solid fa-chevron-right"></i> Gallery</a></li>
+            <li><a href="register.html"><i class="fa-solid fa-chevron-right"></i> Register</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Programs</div>
+          <ul class="footer-links">
+            <li><a href="register.html"><i class="fa-solid fa-fire"></i> IGNITE 2026</a></li>
+            <li><a href="worship-nights.html"><i class="fa-solid fa-moon"></i> Worship Nights</a></li>
+            <li><a href="prayer-campus.html"><i class="fa-solid fa-hands-praying"></i> Prayer Campus</a></li>
+            <li><a href="small-groups.html"><i class="fa-solid fa-people-group"></i> Small Groups</a></li>
+            <li><a href="outreach-days.html"><i class="fa-solid fa-heart-pulse"></i> Outreach Days</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>info@godmadeus.org</span></div>
+          <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span>+233 55 000 1234</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Accra, Ghana &amp; Online Globally</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 God Made Us Movement. All rights reserved.</span>
+        <span>Psalm 139:14 &mdash; <em>"Fearfully and Wonderfully Made."</em></span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></a>
+
+  <script>
+    /* ===== Gallery Filter & Lightbox — Inline Script ===== */
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* ----- Filter System ----- */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const photoItems = document.querySelectorAll('.photo-item[data-category]');
+      const noResults  = document.getElementById('no-results');
+      let activeFilter = 'all';
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+
+          let visible = 0;
+          photoItems.forEach(item => {
+            const match = activeFilter === 'all' || item.dataset.category === activeFilter;
+            if (match) {
+              item.classList.remove('hidden');
+              visible++;
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+
+          noResults.classList.toggle('show', visible === 0);
+        });
+      });
+
+      /* ----- Lightbox ----- */
+      const lightbox = document.getElementById('lightbox');
+      const lbImg    = document.getElementById('lb-img');
+      const lbTag    = document.getElementById('lb-tag');
+      const lbTitle  = document.getElementById('lb-title');
+      const lbCounter= document.getElementById('lb-counter');
+      const lbClose  = document.getElementById('lb-close');
+      const lbPrev   = document.getElementById('lb-prev');
+      const lbNext   = document.getElementById('lb-next');
+      let currentIndex = 0;
+
+      const getVisibleItems = () =>
+        [...photoItems].filter(item => !item.classList.contains('hidden'));
+
+      const openLightbox = (item) => {
+        const visible = getVisibleItems();
+        currentIndex = visible.indexOf(item);
+        showImage(currentIndex, visible);
+        lightbox.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      };
+
+      const closeLightbox = () => {
+        lightbox.classList.remove('show');
+        document.body.style.overflow = '';
+        lbImg.src = '';
+      };
+
+      const showImage = (index, visible) => {
+        if (!visible) visible = getVisibleItems();
+        const item = visible[index];
+        lbImg.style.opacity = '0';
+        setTimeout(() => {
+          lbImg.src = item.dataset.src;
+          lbImg.alt = item.dataset.title;
+          lbTag.textContent = item.dataset.tag;
+          lbTitle.textContent = item.dataset.title;
+          lbCounter.textContent = `${index + 1} / ${visible.length}`;
+          lbImg.style.opacity = '1';
+        }, 150);
+      };
+
+      const navigate = (dir) => {
+        const visible = getVisibleItems();
+        currentIndex = (currentIndex + dir + visible.length) % visible.length;
+        showImage(currentIndex, visible);
+      };
+
+      // Open on item click
+      photoItems.forEach(item => {
+        item.addEventListener('click', () => openLightbox(item));
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', (e) => { e.stopPropagation(); navigate(-1); });
+      lbNext.addEventListener('click', (e) => { e.stopPropagation(); navigate(1); });
+
+      // Close on background click
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox || e.target.closest('.lightbox-content') === lightbox.querySelector('.lightbox-content')) {
+          if (e.target === lightbox) closeLightbox();
+        }
+      });
+
+      // Keyboard support
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('show')) return;
+        if (e.key === 'Escape')     closeLightbox();
+        if (e.key === 'ArrowLeft')  navigate(-1);
+        if (e.key === 'ArrowRight') navigate(1);
+      });
+
+    });
+  </script>
+  <script src="main.js"></script>
+</body>
+</html>

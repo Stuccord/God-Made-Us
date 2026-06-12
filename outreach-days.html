@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outreach Days | God Made Us Movement</title>
+  <meta name="description" content="God Made Us Outreach Days — quarterly community service events where young believers go into streets, schools, and hospitals with the love of Christ.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ===== Outreach Days — Page-Specific Styles ===== */
+
+    /* Impact numbers */
+    .impact-section { background: linear-gradient(135deg, rgba(74,45,120,.5) 0%, rgba(13,6,24,1) 100%); border-top: 1px solid rgba(201,151,58,.15); border-bottom: 1px solid rgba(201,151,58,.15); padding: 72px 0; }
+    .impact-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; text-align: center; }
+    .impact-num { font-family: var(--font-serif); font-size: clamp(2.5rem,5vw,4rem); font-weight: 700; color: var(--gold); display: block; }
+    .impact-label { font-size: .85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .15em; font-weight: 600; margin-top: .3rem; display: block; }
+
+    /* Outreach types */
+    .outreach-types-section { background: var(--purple-darkest); }
+    .ot-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.8rem; }
+    .ot-card {
+      border-radius: var(--radius-md); overflow: hidden; position: relative;
+      min-height: 300px; display: flex; align-items: flex-end;
+      transition: var(--transition); cursor: default;
+    }
+    .ot-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+    .ot-img { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .6s ease; }
+    .ot-card:hover .ot-img { transform: scale(1.06); }
+    .ot-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,4,22,.95) 0%, rgba(26,13,46,.4) 60%, transparent 100%); }
+    .ot-body { position: relative; z-index: 2; padding: 2rem; width: 100%; }
+    .ot-chip { display: inline-block; background: var(--gold); color: var(--purple-dark); font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; padding: .25rem .8rem; border-radius: 20px; margin-bottom: .75rem; }
+    .ot-body h3 { color: var(--white); font-size: 1.5rem; margin-bottom: .5rem; }
+    .ot-body p { font-size: .88rem; color: rgba(255,255,255,.75); line-height: 1.6; }
+
+    /* Past outreaches timeline */
+    .timeline-section { background: var(--purple-dark); }
+    .timeline { max-width: 740px; margin: 0 auto; position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--gold) 0%, rgba(201,151,58,.1) 100%); }
+    .tl-item { display: flex; gap: 1.5rem; align-items: flex-start; margin-bottom: 2.5rem; position: relative; }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot { width: 50px; height: 50px; border-radius: 50%; background: var(--purple-mid); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1rem; flex-shrink: 0; z-index: 1; }
+    .tl-content { background: var(--purple-mid); border: 1px solid var(--purple-light); border-radius: var(--radius-md); padding: 1.6rem; flex: 1; transition: var(--transition); }
+    .tl-content:hover { border-color: rgba(201,151,58,.3); transform: translateX(4px); }
+    .tl-date { font-size: .75rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: .4rem; }
+    .tl-content h4 { color: var(--white); font-size: 1.1rem; margin-bottom: .4rem; }
+    .tl-content p { font-size: .88rem; color: var(--text-muted); line-height: 1.6; }
+    .tl-stats { display: flex; gap: 1.2rem; margin-top: .9rem; flex-wrap: wrap; }
+    .tl-stat { font-size: .78rem; color: var(--gold); background: rgba(201,151,58,.1); border: 1px solid rgba(201,151,58,.25); padding: .2rem .7rem; border-radius: 20px; font-weight: 600; }
+
+    /* Volunteer */
+    .volunteer-section { background: var(--purple-darkest); }
+    .volunteer-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .vol-card { background: var(--purple-mid); border: 1px solid var(--purple-light); border-radius: var(--radius-md); padding: 2rem 1.8rem; text-align: center; transition: var(--transition); }
+    .vol-card:hover { transform: translateY(-6px); border-color: rgba(201,151,58,.4); }
+    .vol-icon { font-size: 2rem; color: var(--gold); margin-bottom: 1rem; }
+    .vol-card h4 { color: var(--white); font-size: 1.1rem; margin-bottom: .6rem; }
+    .vol-card p { font-size: .88rem; color: var(--text-muted); line-height: 1.6; }
+
+    @media (max-width: 900px) {
+      .impact-grid { grid-template-columns: repeat(2,1fr); }
+      .ot-grid { grid-template-columns: 1fr; }
+      .volunteer-grid { grid-template-columns: 1fr; }
+      .timeline::before { display: none; }
+    }
+    @media (max-width: 480px) {
+      .impact-grid { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><span class="gold">God</span><span class="white">MadeUs</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="register.html">Register</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="register.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-ticket"></i> Join the Program</a>
+      </div>
+      <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="register.html">Register</a>
+    <a href="contact.html">Contact</a>
+    <a href="register.html" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Join the Program</a>
+  </div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1400&q=80');">
+    <div class="container">
+      <span class="page-hero-label"><i class="fa-solid fa-heart-pulse"></i> Quarterly Service</span>
+      <h1>Outreach <span style="color:var(--gold)">Days</span></h1>
+      <p>Quarterly days where we leave the four walls and take God's love into streets, orphanages, hospitals, and schools — because faith without action is incomplete.</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <a href="#">Programs</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <span>Outreach Days</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IMPACT NUMBERS ===== -->
+  <div class="impact-section">
+    <div class="container">
+      <div class="impact-grid">
+        <div class="reveal delay-1">
+          <span class="impact-num">2,400+</span>
+          <span class="impact-label">People Served</span>
+        </div>
+        <div class="reveal delay-2">
+          <span class="impact-num">18</span>
+          <span class="impact-label">Outreaches Done</span>
+        </div>
+        <div class="reveal delay-3">
+          <span class="impact-num">6</span>
+          <span class="impact-label">Partner Organizations</span>
+        </div>
+        <div class="reveal delay-4">
+          <span class="impact-num">340+</span>
+          <span class="impact-label">Volunteers Deployed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== INTRO ===== -->
+  <section style="background: var(--purple-dark);">
+    <div class="container">
+      <div class="two-col">
+        <div class="about-text reveal">
+          <span class="overline">Faith in Action</span>
+          <h2>We Don't Just Preach It. We Live It.</h2>
+          <p>God Made Us Outreach Days are not charity events — they are Kingdom demonstrations. We go not to feel good about ourselves, but because every person in a hospital bed, every child in an orphanage, and every person on the street bears the image of God.</p>
+          <p style="margin-top:1rem;">Each outreach is a full-day operation planned months in advance. Teams are deployed across multiple sites simultaneously, led by trained coordinators. We bring food, clothing, prayer, and most importantly — the undeniable love of a God who sees every person as worthy.</p>
+          <a href="contact.html" class="btn btn-primary" style="margin-top:2rem;"><i class="fa-solid fa-hand-holding-heart"></i> Volunteer for Next Outreach</a>
+        </div>
+        <div class="about-img-wrap reveal delay-3">
+          <img src="https://images.unsplash.com/photo-1489641499593-be5ee6d22225?auto=format&fit=crop&w=900&q=80" alt="Young people doing community outreach together">
+          <div class="about-img-badge">Quarterly Events</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OUTREACH TYPES ===== -->
+  <section class="outreach-types-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="overline">Where We Go</span>
+        <h2 class="section-title">Four Streams of Outreach</h2>
+      </div>
+      <div class="ot-grid">
+        <div class="ot-card reveal delay-1">
+          <div class="ot-img" style="background-image:url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="ot-overlay"></div>
+          <div class="ot-body">
+            <span class="ot-chip">Hospital Visits</span>
+            <h3>Healing in the Wards</h3>
+            <p>Teams visit government hospital wards with prayer, worship, food packages, and personal encouragement for patients and caregivers.</p>
+          </div>
+        </div>
+        <div class="ot-card reveal delay-2">
+          <div class="ot-img" style="background-image:url('https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="ot-overlay"></div>
+          <div class="ot-body">
+            <span class="ot-chip">Street Evangelism</span>
+            <h3>Reaching the Unreached</h3>
+            <p>Bold teams go into markets, bus terminals, and inner-city communities with the Gospel — conversational, honest, and full of grace.</p>
+          </div>
+        </div>
+        <div class="ot-card reveal delay-3">
+          <div class="ot-img" style="background-image:url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="ot-overlay"></div>
+          <div class="ot-body">
+            <span class="ot-chip">Orphanage Ministry</span>
+            <h3>Fathering the Fatherless</h3>
+            <p>Spending full days at children's homes — playing, reading, praying, and showing children they are loved, seen, and deeply known.</p>
+          </div>
+        </div>
+        <div class="ot-card reveal delay-4">
+          <div class="ot-img" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80');"></div>
+          <div class="ot-overlay"></div>
+          <div class="ot-body">
+            <span class="ot-chip">School Outreach</span>
+            <h3>Planting Seeds in Young Minds</h3>
+            <p>Going into secondary schools with motivational programs, identity talks, and Gospel presentations tailored to teens.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAST OUTREACHES TIMELINE ===== -->
+  <section class="timeline-section">
+    <div class="container">
+      <div class="section-header reveal" style="max-width:740px; margin:0 auto 3rem;">
+        <span class="overline">Our Track Record</span>
+        <h2 class="section-title">Outreach History</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal delay-1">
+          <div class="tl-dot"><i class="fa-solid fa-heart"></i></div>
+          <div class="tl-content">
+            <div class="tl-date">March 2026</div>
+            <h4>Korle Bu Teaching Hospital — Accra</h4>
+            <p>160 volunteers across 4 wards. Distributed 220 food packages, prayed with 350+ patients and family members. Three salvation decisions recorded.</p>
+            <div class="tl-stats"><span class="tl-stat">160 Volunteers</span><span class="tl-stat">350+ Reached</span><span class="tl-stat">4 Wards</span></div>
+          </div>
+        </div>
+        <div class="tl-item reveal delay-2">
+          <div class="tl-dot"><i class="fa-solid fa-children"></i></div>
+          <div class="tl-content">
+            <div class="tl-date">December 2025</div>
+            <h4>SOS Children's Village — Tema</h4>
+            <p>Christmas outreach for 85 children. Gifts, meals, a mini-concert by our worship team, and an afternoon of games. Zero children left without a smile.</p>
+            <div class="tl-stats"><span class="tl-stat">85 Children</span><span class="tl-stat">Gift Packs</span><span class="tl-stat">Full Day</span></div>
+          </div>
+        </div>
+        <div class="tl-item reveal delay-3">
+          <div class="tl-dot"><i class="fa-solid fa-street-view"></i></div>
+          <div class="tl-content">
+            <div class="tl-date">September 2025</div>
+            <h4>Makola Market Street Evangelism — Accra</h4>
+            <p>Teams of 3 fanned out across Makola market in 20 units. 700+ Gospel conversations, 12 salvations, 40 people connected to local churches.</p>
+            <div class="tl-stats"><span class="tl-stat">700+ Reached</span><span class="tl-stat">12 Salvations</span><span class="tl-stat">20 Teams</span></div>
+          </div>
+        </div>
+        <div class="tl-item reveal delay-4">
+          <div class="tl-dot"><i class="fa-solid fa-school"></i></div>
+          <div class="tl-content">
+            <div class="tl-date">June 2025</div>
+            <h4>Identity Talks — 5 Secondary Schools, Kumasi</h4>
+            <p>Team of 45 split across 5 schools for a one-day identity and purpose talk series. Reached 1,200+ students. 8 schools requested a return visit.</p>
+            <div class="tl-stats"><span class="tl-stat">1,200+ Students</span><span class="tl-stat">5 Schools</span><span class="tl-stat">Kumasi</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VOLUNTEER ===== -->
+  <section class="volunteer-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="overline">Serve With Us</span>
+        <h2 class="section-title">How to Volunteer</h2>
+      </div>
+      <div class="volunteer-grid">
+        <div class="vol-card reveal delay-1">
+          <div class="vol-icon"><i class="fa-solid fa-hands-holding-heart"></i></div>
+          <h4>General Volunteer</h4>
+          <p>Join a team for the day. No special skills required — just a willing heart, a servant attitude, and your presence. We train you on the morning of the event.</p>
+        </div>
+        <div class="vol-card reveal delay-2">
+          <div class="vol-icon"><i class="fa-solid fa-person-chalkboard"></i></div>
+          <h4>Team Coordinator</h4>
+          <p>Lead a team of 6–10 volunteers. Ideal for those with leadership experience. Apply at least 3 weeks before the event for onboarding and training.</p>
+        </div>
+        <div class="vol-card reveal delay-3">
+          <div class="vol-icon"><i class="fa-solid fa-box-open"></i></div>
+          <h4>Donate Resources</h4>
+          <p>Can't make it in person? Donate food items, clothing, children's gifts, or financially to fund our outreach logistics and resource packs.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:3rem;">
+        <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-hand-holding-heart"></i> Sign Up to Volunteer</a>
+        <a href="contact.html" class="btn btn-outline" style="margin-left:1rem;"><i class="fa-solid fa-box-open"></i> Donate Resources</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEXT OUTREACH ===== -->
+  <section class="cta-strip reveal-scale">
+    <div class="container">
+      <span class="overline"><i class="fa-solid fa-heart-pulse"></i> Next Outreach</span>
+      <h2>Join Us — September 27, 2026</h2>
+      <p>Our next Outreach Day targets 3 hospitals and 2 schools across Accra. Volunteer registration is now open. Come be the hands and feet of Christ.</p>
+      <div class="cta-strip-btns">
+        <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-hand-holding-heart"></i> Register as Volunteer</a>
+        <a href="register.html" class="btn btn-outline"><i class="fa-solid fa-ticket"></i> Register for IGNITE 2026</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><span class="gold">God</span><span class="white">MadeUs</span></div>
+          <p class="footer-tagline">A global Christian youth movement rising to discover divine identity, dwell in unity, and spark local revival across nations.</p>
+          <div class="footer-socials" style="margin-top:1.5rem;">
+            <a href="#" class="footer-social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer-social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="footer-social" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+            <li><a href="gallery.html"><i class="fa-solid fa-chevron-right"></i> Gallery</a></li>
+            <li><a href="register.html"><i class="fa-solid fa-chevron-right"></i> Register</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Programs</div>
+          <ul class="footer-links">
+            <li><a href="register.html"><i class="fa-solid fa-fire"></i> IGNITE 2026</a></li>
+            <li><a href="worship-nights.html"><i class="fa-solid fa-moon"></i> Worship Nights</a></li>
+            <li><a href="prayer-campus.html"><i class="fa-solid fa-hands-praying"></i> Prayer Campus</a></li>
+            <li><a href="small-groups.html"><i class="fa-solid fa-people-group"></i> Small Groups</a></li>
+            <li><a href="outreach-days.html"><i class="fa-solid fa-heart-pulse"></i> Outreach Days</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>info@godmadeus.org</span></div>
+          <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span>+233 55 000 1234</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Accra, Ghana &amp; Online Globally</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 God Made Us Movement. All rights reserved.</span>
+        <span>Psalm 139:14 &mdash; <em>"Fearfully and Wonderfully Made."</em></span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></a>
+  <script src="main.js"></script>
+</body>
+</html>

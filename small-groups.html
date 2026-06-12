@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Small Groups | God Made Us Movement</title>
+  <meta name="description" content="God Made Us Small Groups — intimate discipleship circles where youth grow in faith, share life, and do the Word together every week.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ===== Small Groups — Page-Specific Styles ===== */
+
+    /* Group types */
+    .group-types-section { background: var(--purple-darkest); }
+    .group-types-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.6rem; }
+    .group-type-card {
+      background: var(--purple-mid); border: 1px solid var(--purple-light);
+      border-radius: var(--radius-md); padding: 2.2rem 2rem; text-align: center;
+      transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .group-type-card:hover { transform: translateY(-8px); border-color: rgba(201,151,58,.45); box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+    .gt-icon { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 1.3rem; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; }
+    .gt-icon.gold { background: rgba(201,151,58,.15); color: var(--gold); }
+    .gt-icon.purple { background: rgba(74,45,120,.4); color: #b89ee8; }
+    .gt-icon.teal { background: rgba(37,170,180,.15); color: #5dd6e0; }
+    .group-type-card h4 { color: var(--white); font-size: 1.2rem; margin-bottom: .7rem; }
+    .group-type-card p { font-size: .9rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.5rem; }
+    .gt-detail { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+
+    /* Active Groups finder */
+    .groups-finder-section { background: var(--purple-dark); }
+    .group-card {
+      background: var(--purple-mid); border: 1px solid var(--purple-light);
+      border-radius: var(--radius-md); padding: 1.8rem 2rem;
+      display: grid; grid-template-columns: 1fr auto; gap: 1.2rem;
+      align-items: center; margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+    .group-card:hover { border-color: rgba(201,151,58,.3); transform: translateX(4px); }
+    .group-card:last-child { margin-bottom: 0; }
+    .gc-name { font-family: var(--font-serif); font-size: 1.2rem; color: var(--white); margin-bottom: .3rem; }
+    .gc-meta { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: .6rem; }
+    .gc-tag { font-size: .78rem; color: var(--text-muted); display: flex; align-items: center; gap: .35rem; }
+    .gc-tag i { color: var(--gold); }
+    .gc-spots { text-align: center; flex-shrink: 0; }
+    .gc-spots-num { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; color: var(--gold); display: block; line-height: 1; }
+    .gc-spots-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: var(--text-muted); display: block; margin-top: .1rem; }
+    .gc-spots-full { font-size: .78rem; color: #ff5370; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+
+    /* Why Small Groups */
+    .why-section { background: linear-gradient(180deg, var(--purple-mid) 0%, var(--purple-darkest) 100%); }
+    .why-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.8rem; }
+    .why-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .why-icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(201,151,58,.1); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .why-body h4 { color: var(--white); font-size: 1rem; margin-bottom: .4rem; }
+    .why-body p { font-size: .88rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* Testimonial strip */
+    .sg-testimony-strip { background: var(--purple-dark); padding: 72px 0; }
+    .sg-testimonies { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .sg-test-card { background: var(--purple-mid); border-left: 4px solid var(--gold); border-radius: var(--radius-sm); padding: 1.6rem; transition: var(--transition); }
+    .sg-test-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); }
+    .sg-test-text { font-style: italic; font-size: .92rem; color: var(--text-body); line-height: 1.7; margin-bottom: 1rem; }
+    .sg-test-author { display: flex; align-items: center; gap: .75rem; }
+    .sg-test-author img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+    .sg-test-name { font-size: .88rem; font-weight: 700; color: var(--white); }
+    .sg-test-group { font-size: .75rem; color: var(--gold); text-transform: uppercase; letter-spacing: .08em; }
+
+    @media (max-width: 900px) {
+      .group-types-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .sg-testimonies { grid-template-columns: 1fr; }
+      .group-card { grid-template-columns: 1fr; }
+      .gc-spots { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><span class="gold">God</span><span class="white">MadeUs</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="register.html">Register</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="register.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-ticket"></i> Join the Program</a>
+      </div>
+      <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="register.html">Register</a>
+    <a href="contact.html">Contact</a>
+    <a href="register.html" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Join the Program</a>
+  </div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1400&q=80');">
+    <div class="container">
+      <span class="page-hero-label"><i class="fa-solid fa-people-group"></i> Weekly Discipleship</span>
+      <h1>Small <span style="color:var(--gold)">Groups</span></h1>
+      <p>Circles of 8–14 people that meet weekly to do life, study the Word, and carry each other — because faith was never meant to be lived alone.</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <a href="#">Programs</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <span>Small Groups</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTRO ===== -->
+  <section style="background: var(--purple-dark);">
+    <div class="container">
+      <div class="two-col">
+        <div class="about-text reveal">
+          <span class="overline">Iron Sharpens Iron</span>
+          <h2>Where Real Discipleship Happens</h2>
+          <p>Large services ignite the fire. Small groups keep it burning. Our weekly circles are the heartbeat of the God Made Us family — small enough to be honest, large enough to carry you through life's hardest seasons.</p>
+          <p style="margin-top:1rem;">Every group follows a structured 3-month curriculum covering identity, relationships, purpose, and spiritual disciplines. Each session is 90 minutes — part Bible study, part honest conversation, part prayer. Leaders are trained, accountable, and deeply invested in every member.</p>
+          <div class="about-stats" style="margin-top:2rem;">
+            <div class="stat"><h3>34</h3><p>Active Groups</p></div>
+            <div class="stat"><h3>380+</h3><p>Members</p></div>
+            <div class="stat"><h3>8 Cities</h3><p>Across Ghana</p></div>
+          </div>
+        </div>
+        <div class="about-img-wrap reveal delay-3">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80" alt="Small group of young people laughing in fellowship">
+          <div class="about-img-badge">Weekly &amp; Welcoming</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GROUP TYPES ===== -->
+  <section class="group-types-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="overline">Find Your Fit</span>
+        <h2 class="section-title">Three Types of Groups</h2>
+      </div>
+      <div class="group-types-grid">
+        <div class="group-type-card reveal delay-1">
+          <div class="gt-icon gold"><i class="fa-solid fa-book-open"></i></div>
+          <h4>Bible Study Groups</h4>
+          <p>Deep-dive, book-by-book study of Scripture in a structured and discussion-rich environment. Perfect for those hungry to grow in the Word.</p>
+          <div class="gt-detail"><i class="fa-regular fa-clock"></i> &ensp;90 min &nbsp;|&nbsp; Weekly</div>
+        </div>
+        <div class="group-type-card reveal delay-2">
+          <div class="gt-icon purple"><i class="fa-solid fa-heart"></i></div>
+          <h4>Life Groups</h4>
+          <p>Relationship-first circles focused on honest conversation, accountability, and doing everyday life together. Less curriculum, more community.</p>
+          <div class="gt-detail"><i class="fa-regular fa-clock"></i> &ensp;90 min &nbsp;|&nbsp; Weekly</div>
+        </div>
+        <div class="group-type-card reveal delay-3">
+          <div class="gt-icon teal"><i class="fa-solid fa-person-running"></i></div>
+          <h4>Men's &amp; Women's Groups</h4>
+          <p>Gender-specific groups where deeper vulnerability is possible — tackling identity, purity, relationships, and purpose without filters.</p>
+          <div class="gt-detail"><i class="fa-regular fa-clock"></i> &ensp;90 min &nbsp;|&nbsp; Bi-weekly</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY SMALL GROUPS ===== -->
+  <section class="why-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="overline">Why It Works</span>
+        <h2 class="section-title">The Power of a Small Circle</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal delay-1">
+          <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="why-body">
+            <h4>Accountability Without Shame</h4>
+            <p>A group that knows your name also knows your struggles. We've built a culture where honesty is celebrated, not punished.</p>
+          </div>
+        </div>
+        <div class="why-item reveal delay-2">
+          <div class="why-icon"><i class="fa-solid fa-hands-holding"></i></div>
+          <div class="why-body">
+            <h4>Real Friendship</h4>
+            <p>The loneliness epidemic is real. Small groups are God's antidote — people who will show up at 2 AM if you need them to.</p>
+          </div>
+        </div>
+        <div class="why-item reveal delay-3">
+          <div class="why-icon"><i class="fa-solid fa-seedling"></i></div>
+          <div class="why-body">
+            <h4>Consistent Spiritual Growth</h4>
+            <p>Spiritual growth happens in routine, not just retreats. Weekly community creates the consistency that fuels lasting transformation.</p>
+          </div>
+        </div>
+        <div class="why-item reveal delay-4">
+          <div class="why-icon"><i class="fa-solid fa-star"></i></div>
+          <div class="why-body">
+            <h4>Leadership Development</h4>
+            <p>Every group raises up the next leader. Members become leaders. Leaders become mentors. The cycle multiplies the Kingdom.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACTIVE GROUPS ===== -->
+  <section class="groups-finder-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="overline">Join Today</span>
+        <h2 class="section-title">Featured Open Groups in Accra</h2>
+      </div>
+      <div style="max-width:800px; margin:0 auto;">
+        <div class="group-card reveal delay-1">
+          <div>
+            <div class="gc-name">Overflow Bible Study — East Legon</div>
+            <div class="gc-meta">
+              <span class="gc-tag"><i class="fa-regular fa-calendar"></i> Tuesdays, 7:00 PM</span>
+              <span class="gc-tag"><i class="fa-solid fa-location-dot"></i> East Legon, Accra</span>
+              <span class="gc-tag"><i class="fa-solid fa-book-open"></i> Bible Study</span>
+            </div>
+          </div>
+          <div class="gc-spots">
+            <span class="gc-spots-num">3</span>
+            <span class="gc-spots-label">Spots Left</span>
+          </div>
+        </div>
+        <div class="group-card reveal delay-2">
+          <div>
+            <div class="gc-name">Rooted Life Group — Tema</div>
+            <div class="gc-meta">
+              <span class="gc-tag"><i class="fa-regular fa-calendar"></i> Saturdays, 5:30 PM</span>
+              <span class="gc-tag"><i class="fa-solid fa-location-dot"></i> Tema Community 8</span>
+              <span class="gc-tag"><i class="fa-solid fa-heart"></i> Life Group</span>
+            </div>
+          </div>
+          <div class="gc-spots">
+            <span class="gc-spots-num">7</span>
+            <span class="gc-spots-label">Spots Left</span>
+          </div>
+        </div>
+        <div class="group-card reveal delay-3">
+          <div>
+            <div class="gc-name">Women of Worth — Osu</div>
+            <div class="gc-meta">
+              <span class="gc-tag"><i class="fa-regular fa-calendar"></i> Thursdays, 6:30 PM</span>
+              <span class="gc-tag"><i class="fa-solid fa-location-dot"></i> Osu, Accra</span>
+              <span class="gc-tag"><i class="fa-solid fa-venus"></i> Women's Group</span>
+            </div>
+          </div>
+          <div class="gc-spots">
+            <span class="gc-spots-full">Full — Waitlist</span>
+          </div>
+        </div>
+        <div class="group-card reveal delay-4">
+          <div>
+            <div class="gc-name">Iron Men — Madina</div>
+            <div class="gc-meta">
+              <span class="gc-tag"><i class="fa-regular fa-calendar"></i> Saturdays, 7:00 AM</span>
+              <span class="gc-tag"><i class="fa-solid fa-location-dot"></i> Madina, Accra</span>
+              <span class="gc-tag"><i class="fa-solid fa-mars"></i> Men's Group</span>
+            </div>
+          </div>
+          <div class="gc-spots">
+            <span class="gc-spots-num">5</span>
+            <span class="gc-spots-label">Spots Left</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:3rem;">
+        <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-people-group"></i> Find a Group Near You</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="sg-testimony-strip">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="overline">What Members Say</span>
+        <h2 class="section-title">Changed in a Circle</h2>
+      </div>
+      <div class="sg-testimonies">
+        <div class="sg-test-card reveal delay-1">
+          <p class="sg-test-text">"My small group knew I was struggling with anxiety before my family did. They prayed with me every week for 3 months. I'm healed now — and I have brothers I'll carry for life."</p>
+          <div class="sg-test-author">
+            <img src="https://i.pravatar.cc/100?img=15" alt="Kwame portrait">
+            <div><div class="sg-test-name">Kwame Acheampong</div><div class="sg-test-group">Iron Men — Madina</div></div>
+          </div>
+        </div>
+        <div class="sg-test-card reveal delay-2">
+          <p class="sg-test-text">"I joined Women of Worth not knowing anyone. Now these women are my sisters. We've done funerals, celebrations, and late-night calls together. This is what family feels like."</p>
+          <div class="sg-test-author">
+            <img src="https://i.pravatar.cc/100?img=9" alt="Abena portrait">
+            <div><div class="sg-test-name">Abena Osei</div><div class="sg-test-group">Women of Worth — Osu</div></div>
+          </div>
+        </div>
+        <div class="sg-test-card reveal delay-3">
+          <p class="sg-test-text">"I was the 'Sunday Christian' — church only, no depth. Overflow Bible Study completely changed how I read Scripture. I now lead my own group on campus. I never saw that coming."</p>
+          <div class="sg-test-author">
+            <img src="https://i.pravatar.cc/100?img=21" alt="Nana portrait">
+            <div><div class="sg-test-name">Nana Kofi Asante</div><div class="sg-test-group">Overflow — East Legon</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA STRIP ===== -->
+  <section class="cta-strip reveal-scale">
+    <div class="container">
+      <span class="overline"><i class="fa-solid fa-people-group"></i> You Belong Here</span>
+      <h2>Find Your Small Group This Week</h2>
+      <p>Don't do faith alone. There's a circle of people already praying for someone just like you to join them. Take the first step today.</p>
+      <div class="cta-strip-btns">
+        <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Find a Group</a>
+        <a href="contact.html" class="btn btn-outline"><i class="fa-solid fa-plus"></i> Start a Group</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><span class="gold">God</span><span class="white">MadeUs</span></div>
+          <p class="footer-tagline">A global Christian youth movement rising to discover divine identity, dwell in unity, and spark local revival across nations.</p>
+          <div class="footer-socials" style="margin-top:1.5rem;">
+            <a href="#" class="footer-social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer-social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="footer-social" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+            <li><a href="gallery.html"><i class="fa-solid fa-chevron-right"></i> Gallery</a></li>
+            <li><a href="register.html"><i class="fa-solid fa-chevron-right"></i> Register</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Programs</div>
+          <ul class="footer-links">
+            <li><a href="register.html"><i class="fa-solid fa-fire"></i> IGNITE 2026</a></li>
+            <li><a href="worship-nights.html"><i class="fa-solid fa-moon"></i> Worship Nights</a></li>
+            <li><a href="prayer-campus.html"><i class="fa-solid fa-hands-praying"></i> Prayer Campus</a></li>
+            <li><a href="small-groups.html"><i class="fa-solid fa-people-group"></i> Small Groups</a></li>
+            <li><a href="outreach-days.html"><i class="fa-solid fa-heart-pulse"></i> Outreach Days</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>info@godmadeus.org</span></div>
+          <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span>+233 55 000 1234</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Accra, Ghana &amp; Online Globally</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 God Made Us Movement. All rights reserved.</span>
+        <span>Psalm 139:14 &mdash; <em>"Fearfully and Wonderfully Made."</em></span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></a>
+  <script src="main.js"></script>
+</body>
+</html>

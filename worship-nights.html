@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worship Nights | God Made Us Movement</title>
+  <meta name="description" content="God Made Us Worship Nights — monthly gatherings of anointed praise, deep intercession, and Holy Spirit encounter for the youth generation.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* ===== Worship Nights — Page-Specific Styles ===== */
+    .wn-hero-accent { color: #b8a0e8; }
+
+    /* Schedule Cards */
+    .schedule-section { background: var(--purple-darkest); }
+    .schedule-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.6rem; }
+    .schedule-card {
+      background: var(--purple-mid); border: 1px solid var(--purple-light);
+      border-radius: var(--radius-md); padding: 2rem 1.8rem;
+      position: relative; overflow: hidden; transition: var(--transition);
+    }
+    .schedule-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+    .schedule-card:hover { transform: translateY(-6px); border-color: rgba(201,151,58,.4); box-shadow: var(--shadow-card); }
+    .sc-month { font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: .5rem; }
+    .sc-date { font-family: var(--font-serif); font-size: 2rem; font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: .3rem; }
+    .sc-time { font-size: .88rem; color: var(--text-muted); display: flex; align-items: center; gap: .4rem; margin-bottom: 1rem; }
+    .sc-time i { color: var(--gold); }
+    .sc-location { font-size: .88rem; color: var(--text-muted); display: flex; align-items: center; gap: .4rem; margin-bottom: 1.2rem; }
+    .sc-location i { color: var(--gold); }
+    .sc-theme { font-style: italic; font-size: .92rem; color: var(--text-body); border-left: 3px solid rgba(201,151,58,.4); padding-left: .9rem; line-height: 1.6; }
+    .sc-badge { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; padding: .25rem .8rem; border-radius: 20px; margin-top: 1rem; }
+    .sc-badge.upcoming { background: rgba(201,151,58,.15); color: var(--gold); border: 1px solid rgba(201,151,58,.35); }
+    .sc-badge.full { background: rgba(255,83,112,.12); color: #ff5370; border: 1px solid rgba(255,83,112,.3); }
+
+    /* What to Expect */
+    .expect-section { background: var(--purple-dark); }
+    .expect-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+    .expect-card {
+      background: linear-gradient(160deg, rgba(74,45,120,.35) 0%, rgba(26,13,46,.6) 100%);
+      border: 1px solid rgba(201,151,58,.2); border-radius: var(--radius-md);
+      padding: 2rem 1.6rem; text-align: center; transition: var(--transition);
+    }
+    .expect-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+    .expect-icon { font-size: 2.2rem; color: var(--gold); margin-bottom: 1rem; }
+    .expect-card h4 { font-size: 1.1rem; color: var(--white); margin-bottom: .6rem; }
+    .expect-card p { font-size: .88rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* Testimonial featured */
+    .wn-quote-section { background: linear-gradient(135deg, rgba(74,45,120,.5) 0%, rgba(13,6,24,1) 100%); border-top: 1px solid rgba(201,151,58,.15); border-bottom: 1px solid rgba(201,151,58,.15); }
+    .wn-blockquote { max-width: 780px; margin: 0 auto; text-align: center; }
+    .wn-blockquote .big-quote { font-family: var(--font-serif); font-size: 6rem; line-height: .5; color: rgba(201,151,58,.2); display: block; margin-bottom: 1.5rem; }
+    .wn-blockquote blockquote { font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 2rem); font-style: italic; color: var(--white); line-height: 1.55; margin-bottom: 1.5rem; }
+    .wn-blockquote cite { font-size: .88rem; color: var(--gold); letter-spacing: .1em; text-transform: uppercase; }
+
+    /* Song sets / playlist feel */
+    .setlist-section { background: var(--purple-darkest); }
+    .setlist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .setlist-card { background: var(--purple-mid); border: 1px solid var(--purple-light); border-radius: var(--radius-md); overflow: hidden; }
+    .setlist-header { background: linear-gradient(90deg, rgba(201,151,58,.15), transparent); padding: 1.4rem 1.8rem; border-bottom: 1px solid var(--purple-light); }
+    .setlist-header h4 { color: var(--white); font-size: 1.15rem; }
+    .setlist-header span { font-size: .78rem; color: var(--gold); text-transform: uppercase; letter-spacing: .12em; font-weight: 600; }
+    .setlist-track { display: flex; align-items: center; gap: 1rem; padding: .95rem 1.8rem; border-bottom: 1px solid rgba(255,255,255,.04); transition: var(--transition); }
+    .setlist-track:last-child { border-bottom: none; }
+    .setlist-track:hover { background: rgba(201,151,58,.05); }
+    .track-num { font-family: var(--font-serif); color: rgba(201,151,58,.4); font-size: 1.1rem; font-weight: 700; width: 24px; text-align: center; flex-shrink: 0; }
+    .track-info { flex: 1; }
+    .track-title { color: var(--white); font-size: .93rem; font-weight: 600; }
+    .track-artist { font-size: .8rem; color: var(--text-muted); }
+    .track-icon { color: var(--gold); font-size: .85rem; opacity: 0; transition: var(--transition); }
+    .setlist-track:hover .track-icon { opacity: 1; }
+
+    @media (max-width: 900px) {
+      .schedule-grid { grid-template-columns: 1fr; }
+      .expect-grid { grid-template-columns: repeat(2,1fr); }
+      .setlist-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .expect-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><span class="gold">God</span><span class="white">MadeUs</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="register.html">Register</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="register.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-ticket"></i> Join the Program</a>
+      </div>
+      <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="register.html">Register</a>
+    <a href="contact.html">Contact</a>
+    <a href="register.html" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Join the Program</a>
+  </div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&w=1400&q=80');">
+    <div class="container">
+      <span class="page-hero-label"><i class="fa-solid fa-moon"></i> Monthly Gathering</span>
+      <h1>Worship <span style="color:var(--gold)">Nights</span></h1>
+      <p>Every last Friday of the month — anointed worship, raw prayer, and tangible encounters with the living God. No performance. Just presence.</p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <a href="#">Programs</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <span>Worship Nights</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INTRO ===== -->
+  <section style="background: var(--purple-dark);">
+    <div class="container">
+      <div class="two-col">
+        <div class="about-text reveal">
+          <span class="overline">Why We Gather</span>
+          <h2>A Generation Learning to Dwell in His Presence</h2>
+          <p>God Made Us Worship Nights are not concerts. They are sanctuaries. Each gathering is a curated space where young people lay down their noise, their phones, and their pain — and encounter a God who is closer than they think.</p>
+          <p style="margin-top:1rem;">Every session features extended live worship, spontaneous prayer sets, and space for the Holy Spirit to move without a rigid script. We've watched tears fall, healings happen, and prodigals come home — in a room filled with the sound of a generation calling out to their Father.</p>
+          <div class="about-stats" style="margin-top:2rem;">
+            <div class="stat"><h3>48+</h3><p>Sessions Held</p></div>
+            <div class="stat"><h3>Monthly</h3><p>Frequency</p></div>
+            <div class="stat"><h3>Free</h3><p>Entry</p></div>
+          </div>
+        </div>
+        <div class="about-img-wrap reveal delay-3">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80" alt="Youth worshipping together with hands raised">
+          <div class="about-img-badge">Every Last Friday</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT TO EXPECT ===== -->
+  <section class="expect-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="overline">When You Come</span>
+        <h2 class="section-title">What to Expect</h2>
+      </div>
+      <div class="expect-grid">
+        <div class="expect-card reveal delay-1">
+          <div class="expect-icon"><i class="fa-solid fa-music"></i></div>
+          <h4>Extended Live Worship</h4>
+          <p>1–2 hours of uninterrupted live worship led by our anointed team. Spirit-led. No clock-watching.</p>
+        </div>
+        <div class="expect-card reveal delay-2">
+          <div class="expect-icon"><i class="fa-solid fa-hands-praying"></i></div>
+          <h4>Corporate Intercession</h4>
+          <p>Passionate group prayer for Ghana, the youth generation, families, and nations — standing in the gap together.</p>
+        </div>
+        <div class="expect-card reveal delay-3">
+          <div class="expect-icon"><i class="fa-solid fa-scroll"></i></div>
+          <h4>The Word</h4>
+          <p>A short but fiery prophetic word grounded in Scripture to anchor your heart in truth before you leave.</p>
+        </div>
+        <div class="expect-card reveal delay-4">
+          <div class="expect-icon"><i class="fa-solid fa-people-group"></i></div>
+          <h4>Community & Fellowship</h4>
+          <p>Stay after for light refreshments, connection, and prayer in small circles. Family isn't just a word here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== UPCOMING SCHEDULE ===== -->
+  <section class="schedule-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="overline">Mark Your Calendar</span>
+        <h2 class="section-title">Upcoming Worship Nights</h2>
+      </div>
+      <div class="schedule-grid">
+        <div class="schedule-card reveal delay-1">
+          <div class="sc-month">June 2026</div>
+          <div class="sc-date">Friday, 27th</div>
+          <div class="sc-time"><i class="fa-regular fa-clock"></i> 6:30 PM – Open End</div>
+          <div class="sc-location"><i class="fa-solid fa-location-dot"></i> Grace Cathedral, Accra</div>
+          <div class="sc-theme">"Pour Out" — A night of surrender, tears, and deep encounter at the feet of Jesus.</div>
+          <span class="sc-badge upcoming">Upcoming</span>
+        </div>
+        <div class="schedule-card reveal delay-2">
+          <div class="sc-month">July 2026</div>
+          <div class="sc-date">Friday, 31st</div>
+          <div class="sc-time"><i class="fa-regular fa-clock"></i> 6:30 PM – Open End</div>
+          <div class="sc-location"><i class="fa-solid fa-location-dot"></i> Grace Cathedral, Accra</div>
+          <div class="sc-theme">"Hallowed Be" — Exalting His name above every name in declaration and song.</div>
+          <span class="sc-badge upcoming">Registration Opening</span>
+        </div>
+        <div class="schedule-card reveal delay-3">
+          <div class="sc-month">August 2026</div>
+          <div class="sc-date">Friday, 28th</div>
+          <div class="sc-time"><i class="fa-regular fa-clock"></i> 6:30 PM – Open End</div>
+          <div class="sc-location"><i class="fa-solid fa-location-dot"></i> Grace Cathedral, Accra</div>
+          <div class="sc-theme">"Come As You Are" — The most accessible Worship Night of the year. Bring a friend.</div>
+          <span class="sc-badge upcoming">Coming Soon</span>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:3rem;">
+        <a href="contact.html" class="btn btn-outline"><i class="fa-regular fa-envelope"></i> Get Notified for Each Night</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED QUOTE ===== -->
+  <section class="wn-quote-section">
+    <div class="container">
+      <div class="wn-blockquote reveal">
+        <span class="big-quote">&ldquo;</span>
+        <blockquote>I came to Worship Night broken and silent. I left with a song in my chest that I hadn't heard in two years. The presence of God was thick and real — I finally felt found.</blockquote>
+        <cite>— Adjoa M., Worship Night Regular &nbsp;|&nbsp; Kumasi Chapter</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SETLIST / SOUNDS WE LOVE ===== -->
+  <section class="setlist-section">
+    <div class="container">
+      <div class="section-header text-center reveal">
+        <span class="overline">Sounds of the Movement</span>
+        <h2 class="section-title">Our Worship Playlist</h2>
+      </div>
+      <div class="setlist-grid">
+        <div class="setlist-card reveal delay-1">
+          <div class="setlist-header">
+            <span>Adoration Set</span>
+            <h4>Throne Room Sounds</h4>
+          </div>
+          <div class="setlist-track">
+            <span class="track-num">1</span>
+            <div class="track-info"><div class="track-title">Goodness of God</div><div class="track-artist">Bethel Music</div></div>
+            <i class="fa-solid fa-music track-icon"></i>
+          </div>
+          <div class="setlist-track">
+            <span class="track-num">2</span>
+            <div class="track-info"><div class="track-title">Way Maker</div><div class="track-artist">Sinach</div></div>
+            <i class="fa-solid fa-music track-icon"></i>
+          </div>
+          <div class="setlist-track">
+            <span class="track-num">3</span>
+            <div class="track-info"><div class="track-title">What A Beautiful Name</div><div class="track-artist">Hillsong Worship</div></div>
+            <i class="fa-solid fa-music track-icon"></i>
+          </div>
+          <div class="setlist-track">
+            <span class="track-num">4</span>
+            <div class="track-info"><div class="track-title">Holy Forever</div><div class="track-artist">Cody Carnes</div></div>
+            <i class="fa-solid fa-music track-icon"></i>
+          </div>
+        </div>
+        <div class="setlist-card reveal delay-2">
+          <div class="setlist-header">
+            <span>Intercession Set</span>
+            <h4>Cry Out &amp; Contend</h4>
+          </div>
+          <div class="setlist-track">
+            <span class="track-num">1</span>
+            <div class="track-info"><div class="track-title">Jireh</div><div class="track-artist">Elevation Worship</div></div>
+            <i class="fa-solid fa-music track-icon"></i>
+          </div>
+          <div class="setlist-track">
+            <span class="track-num">2</span>
+            <div class="track-info"><div class="track-title">Gratitude</div><div class="track-artist">Brandon Lake</div></div>
+            <i class="fa-solid fa-music track-icon"></i>
+          </div>
+          <div class="setlist-track">
+            <span class="track-num">3</span>
+            <div class="track-info"><div class="track-title">Available</div><div class="track-artist">Elevation Worship</div></div>
+            <i class="fa-solid fa-music track-icon"></i>
+          </div>
+          <div class="setlist-track">
+            <span class="track-num">4</span>
+            <div class="track-info"><div class="track-title">The Blessing</div><div class="track-artist">Kari Jobe</div></div>
+            <i class="fa-solid fa-music track-icon"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA STRIP ===== -->
+  <section class="cta-strip reveal-scale">
+    <div class="container">
+      <span class="overline"><i class="fa-solid fa-moon"></i> Join Us This Friday</span>
+      <h2>Worship Nights Are Free & Open to All</h2>
+      <p>No ticket needed. Just bring a hungry heart. Every last Friday of the month — Grace Cathedral, Accra. Doors open at 6:00 PM.</p>
+      <div class="cta-strip-btns">
+        <a href="contact.html" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Get Directions &amp; Updates</a>
+        <a href="register.html" class="btn btn-outline"><i class="fa-solid fa-ticket"></i> Register for IGNITE 2026</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo"><span class="gold">God</span><span class="white">MadeUs</span></div>
+          <p class="footer-tagline">A global Christian youth movement rising to discover divine identity, dwell in unity, and spark local revival across nations.</p>
+          <div class="footer-socials" style="margin-top:1.5rem;">
+            <a href="#" class="footer-social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer-social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="footer-social" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+            <li><a href="about.html"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+            <li><a href="gallery.html"><i class="fa-solid fa-chevron-right"></i> Gallery</a></li>
+            <li><a href="register.html"><i class="fa-solid fa-chevron-right"></i> Register</a></li>
+            <li><a href="contact.html"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Programs</div>
+          <ul class="footer-links">
+            <li><a href="register.html"><i class="fa-solid fa-fire"></i> IGNITE 2026</a></li>
+            <li><a href="worship-nights.html"><i class="fa-solid fa-moon"></i> Worship Nights</a></li>
+            <li><a href="prayer-campus.html"><i class="fa-solid fa-hands-praying"></i> Prayer Campus</a></li>
+            <li><a href="small-groups.html"><i class="fa-solid fa-people-group"></i> Small Groups</a></li>
+            <li><a href="outreach-days.html"><i class="fa-solid fa-heart-pulse"></i> Outreach Days</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span>info@godmadeus.org</span></div>
+          <div class="footer-contact-item"><i class="fa-brands fa-whatsapp"></i><span>+233 55 000 1234</span></div>
+          <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>Accra, Ghana &amp; Online Globally</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 God Made Us Movement. All rights reserved.</span>
+        <span>Psalm 139:14 &mdash; <em>"Fearfully and Wonderfully Made."</em></span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="back-top" aria-label="Back to top"><i class="fa-solid fa-chevron-up"></i></a>
+  <script src="main.js"></script>
+</body>
+</html>
